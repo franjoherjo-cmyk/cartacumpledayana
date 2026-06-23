@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumpleaños Dayana</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 60%, #f06292 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-y: auto;
+      padding: 20px 10px;
+      position: relative;
+    }
+
+    /* Partículas flotantes */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 40px;
+      padding: 60px 50px;
+      max-width: 700px;
+      width: 90%;
+      text-align: center;
+      box-shadow:
+        0 25px 60px rgba(240, 98, 146, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.8) translateY(40px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .title {
+      font-family: 'Georgia', serif;
+      font-size: 2.8rem;
+      color: #880e4f;
+      text-shadow: 2px 2px 4px rgba(136, 14, 79, 0.2);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .title .heart {
+      display: inline-block;
+      animation: pulse 1.2s ease-in-out infinite;
+      color: #e91e63;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    .subtitle {
+      font-size: 1.9rem;
+      color: #880e4f;
+      margin-bottom: 30px;
+      font-style: italic;
+      opacity: 1;
+      text-shadow: 0 0 20px rgba(233,30,99,0.3), 2px 2px 4px rgba(136,14,79,0.15);
+      background: linear-gradient(135deg, #880e4f, #e91e63, #f06292);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      letter-spacing: 1px;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.3); }
+    }
+
+    .message {
+      font-size: 0.95rem;
+      color: #6a1b4a;
+      line-height: 2;
+      margin-bottom: 30px;
+      padding: 20px 25px;
+      font-weight: 500;
+      text-align: center;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    .message .heart-msg {
+      font-size: 1.5rem;
+      display: inline-block;
+      animation: pulse 1.2s ease-in-out infinite;
+      vertical-align: middle;
+      line-height: 1;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* Peonías decorativas */
+    .flowers {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .peony {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      animation: sway 3s ease-in-out infinite;
+    }
+
+    .peony:nth-child(2) { animation-delay: 0.5s; }
+    .peony:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .petal {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.85;
+    }
+
+    .peony .petal:nth-child(1) {
+      width: 60px; height: 60px;
+      background: radial-gradient(circle at 40% 40%, #f8bbd0, #ec407a);
+      top: 20px; left: 20px;
+    }
+
+    .peony .petal:nth-child(2) {
+      width: 50px; height: 50px;
+      background: radial-gradient(circle at 40% 40%, #f48fb1, #e91e63);
+      top: 15px; left: 35px;
+    }
+
+    .peony .petal:nth-child(3) {
+      width: 55px; height: 55px;
+      background: radial-gradient(circle at 40% 40%, #f06292, #c2185b);
+      top: 30px; left: 15px;
+    }
+
+    .peony .petal:nth-child(4) {
+      width: 45px; height: 45px;
+      background: radial-gradient(circle at 40% 40%, #ec407a, #ad1457);
+      top: 25px; left: 30px;
+    }
+
+    .peony .petal:nth-child(5) {
+      width: 25px; height: 25px;
+      background: radial-gradient(circle at 40% 40%, #fff9c4, #ffee58);
+      top: 38px; left: 38px;
+      z-index: 1;
+      box-shadow: 0 0 10px rgba(255, 238, 88, 0.5);
+    }
+
+    .stem {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 25px;
+      background: linear-gradient(to bottom, #4caf50, #2e7d32);
+      border-radius: 2px;
+    }
+
+    .leaf {
+      position: absolute;
+      width: 15px;
+      height: 8px;
+      background: #66bb6a;
+      border-radius: 50%;
+      bottom: -10px;
+    }
+
+    .leaf.left { left: -5px; transform: rotate(-30deg); }
+    .leaf.right { right: -5px; transform: rotate(30deg); }
+
+    /* Regalos */
+    .gifts {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .gift {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .gift:nth-child(2) { animation-delay: 0.3s; }
+    .gift:nth-child(3) { animation-delay: 0.6s; }
+
+    .gift:hover {
+      transform: scale(1.15) rotate(-5deg);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .gift-box {
+      width: 70px;
+      height: 65px;
+      background: linear-gradient(135deg, #f06292, #e91e63);
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+    }
+
+    .gift-box .ribbon-v {
+      position: absolute;
+      width: 6px;
+      height: 100%;
+      background: #ffd54f;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    .gift-box .ribbon-h {
+      position: absolute;
+      width: 100%;
+      height: 6px;
+      background: #ffd54f;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 3px;
+    }
+
+    .gift-box .bow {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: #ffd54f;
+      border-radius: 50% 50% 50% 0;
+      transform: translateX(-50%) rotate(-45deg);
+      box-shadow: -3px -3px 0 #ffca28;
+    }
+
+    .gift-box .bow::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      background: #ffd54f;
+      border-radius: 50% 50% 0 50%;
+      transform: translate(5px, -3px);
+      box-shadow: 3px -3px 0 #ffca28;
+    }
+
+    .gift .label {
+      font-size: 0.75rem;
+      color: #880e4f;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* Botón de sorpresa */
+    .surprise-btn {
+      background: linear-gradient(135deg, #e91e63, #c2185b);
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 25px rgba(233, 30, 99, 0.4);
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .surprise-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(233, 30, 99, 0.5);
+    }
+
+    .surprise-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Estrellitas */
+    .star {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: twinkle 1.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .card { padding: 30px 20px; margin: 10px 0; }
+      .title { font-size: 1.8rem; }
+      .subtitle { font-size: 1.1rem; }
+      .peony { width: 65px; height: 65px; }
+      .gift-box { width: 50px; height: 45px; }
+      .flowers { gap: 15px; margin-bottom: 20px; }
+      .message { padding: 15px; font-size: 0.85rem; }
+      .gifts { gap: 12px; }
+      .surprise-btn { padding: 12px 25px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Partículas de fondo -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Estrellitas -->
+  <div id="stars"></div>
+
+  <!-- Tarjeta principal -->
+  <div class="card">
+    <div class="title">
+      <span class="heart">&#10084;&#65039;</span> Feliz Cumpleaños <span class="heart">&#10084;&#65039;</span>
+    </div>
+    <div class="subtitle" id="nameDisplay">Mi Dayanita hermosha preciosha y perfecta</div>
+
+    <!-- Peonías -->
+    <div class="flowers">
+      <div class="peony">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+      </div>
+      <div class="peony">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+      </div>
+      <div class="peony">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+      </div>
+    </div>
+
+    <div class="message">
+      Hoy es un día muy especial Dayana, porque es el día de tu cumpleaños,<br>
+      hoy cumple años la mujer que amo y mi rayito de luz que me ilumina siempre,<br>
+      eres muy increíble, muy valiosa, muy hermosa, muy maravillosa,<br>
+      muy preciosa y muy perfecta Dayana,<br>
+      te amo muchito mi princeshita hermosha<br>
+      <span class="heart-msg">&#10084;&#65039;</span> te amo muchito y te amaré shiempre mi amor <span class="heart-msg">&#10084;&#65039;</span>
+    </div>
+
+    <!-- Regalos -->
+    <div class="gifts">
+      <div class="gift" onclick="openGift(this)">
+        <div class="gift-box">
+          <div class="ribbon-v"></div>
+          <div class="ribbon-h"></div>
+          <div class="bow"></div>
+        </div>
+        <div class="label">Para ti</div>
+      </div>
+      <div class="gift" onclick="openGift(this)">
+        <div class="gift-box" style="background: linear-gradient(135deg, #ce93d8, #ab47bc);">
+          <div class="ribbon-v"></div>
+          <div class="ribbon-h"></div>
+          <div class="bow"></div>
+        </div>
+        <div class="label">Con amor</div>
+      </div>
+      <div class="gift" onclick="openGift(this)">
+        <div class="gift-box" style="background: linear-gradient(135deg, #f48fb1, #d81b60);">
+          <div class="ribbon-v" style="background: #ffab91;"></div>
+          <div class="ribbon-h" style="background: #ffab91;"></div>
+          <div class="bow" style="background: #ffab91;"></div>
+        </div>
+        <div class="label">Eres única</div>
+      </div>
+    </div>
+
+    <button class="surprise-btn" onclick="launchSurprise()">&#127881; ¡Sorpresa! &#127881;</button>
+  </div>
+
+  <script>
+    // Partículas flotantes
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const colors = ['#f8bbd0', '#f48fb1', '#f06292', '#ec407a', '#e91e63', '#ffd54f', '#fff9c4'];
+      for (let i = 0; i < 50; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 12 + 4;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(p);
+      }
+    }
+
+    // Estrellitas
+    function createStars() {
+      const container = document.getElementById('stars');
+      for (let i = 0; i < 20; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        s.textContent = '\u2726';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.animationDelay = (Math.random() * 3) + 's';
+        s.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        s.style.color = ['#ffd54f', '#fff9c4', '#ff80ab', '#ffffff'][Math.floor(Math.random() * 4)];
+        container.appendChild(s);
+      }
+    }
+
+    // SVG de peonía
+    function peonySVG(size) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="vertical-align:middle">
+        <circle cx="50" cy="55" r="30" fill="#f48fb1" opacity="0.9"/>
+        <circle cx="35" cy="45" r="22" fill="#f06292" opacity="0.8"/>
+        <circle cx="65" cy="45" r="22" fill="#ec407a" opacity="0.8"/>
+        <circle cx="50" cy="35" r="25" fill="#e91e63" opacity="0.85"/>
+        <circle cx="42" cy="55" r="20" fill="#f8bbd0" opacity="0.8"/>
+        <circle cx="58" cy="55" r="20" fill="#f48fb1" opacity="0.8"/>
+        <circle cx="50" cy="50" r="12" fill="#fff9c4"/>
+        <circle cx="50" cy="50" r="6" fill="#ffee58"/>
+        <ellipse cx="50" cy="75" rx="4" ry="10" fill="#4caf50"/>
+        <ellipse cx="42" cy="72" rx="8" ry="4" fill="#66bb6a" transform="rotate(-30 42 72)"/>
+        <ellipse cx="58" cy="72" rx="8" ry="4" fill="#66bb6a" transform="rotate(30 58 72)"/>
+      </svg>`;
+    }
+
+    // Abrir regalo
+    function openGift(el) {
+      const msgs = [
+        '\u2728 Eres el mejor regalo que la vida me dio \u2728',
+        peonySVG(22) + ' Eresh muy perfecta mi princeshita hermosha ' + peonySVG(22),
+        '\uD83D\uDC96 Cada d\u00EDa a tu lado es un tesoro \uD83D\uDC96',
+        '\u2600\uFE0F Eres mi rayito de luz shiempre \u2600\uFE0F',
+        '\uD83C\uDF08 Eres mi ni\u00F1a preciosha \uD83C\uDF08',
+        '\uD83D\uDCAB Eres maravillosha, no lo olvides nunca mi amor \uD83D\uDCAB',
+        peonySVG(22) + ' Eresh mi todo mi Dayanita hermosha preciosha y perfecta ' + peonySVG(22)
+      ];
+      const msg = msgs[Math.floor(Math.random() * msgs.length)];
+
+      const bubble = document.createElement('div');
+      bubble.style.cssText = `
+        position: fixed;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        padding: 25px 40px;
+        border-radius: 25px;
+        font-size: 1.3rem;
+        color: #880e4f;
+        z-index: 100;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        animation: fadeIn 0.5s ease-out;
+        text-align: center;
+        border: 2px solid #f06292;
+        max-width: 90%;
+        line-height: 2;
+      `;
+
+      const closeBtn = document.createElement('button');
+      closeBtn.textContent = '\u2716';
+      closeBtn.style.cssText = `
+        position: absolute;
+        top: 8px; right: 12px;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: #e91e63;
+      `;
+      closeBtn.onclick = () => bubble.remove();
+
+      bubble.innerHTML = msg;
+      bubble.appendChild(closeBtn);
+      document.body.appendChild(bubble);
+
+      setTimeout(() => {
+        if (document.body.contains(bubble)) bubble.remove();
+      }, 4000);
+
+      // Confetis
+      for (let i = 0; i < 20; i++) {
+        const confetti = document.createElement('div');
+        const size = Math.random() * 8 + 4;
+        confetti.style.cssText = `
+          position: fixed;
+          width: ${size}px; height: ${size}px;
+          background: ${['#f06292','#e91e63','#ffd54f','#ce93d8','#f48fb1','#fff9c4'][Math.floor(Math.random() * 6)]};
+          border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+          left: ${el.getBoundingClientRect().left + Math.random() * 60}px;
+          top: ${el.getBoundingClientRect().top}px;
+          z-index: 99;
+          pointer-events: none;
+          animation: confettiFall ${Math.random() * 2 + 1.5}s ease-out forwards;
+        `;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+
+    // Estilo para confetis
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = `
+      @keyframes confettiFall {
+        0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+        100% { opacity: 0; transform: translateY(300px) rotate(720deg); }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // Sorpresa principal
+    function launchSurprise() {
+      const emojis = ['\uD83C\uDF89', '\uD83C\uDF88', '\u2728', '\uD83D\uDC96', '\uD83C\uDF39', '\uD83D\uDC90', '\uD83C\uDF81', '\u2665\uFE0F', '\uD83D\uDCAB', '\u2B50'];
+      for (let i = 0; i < 60; i++) {
+        const el = document.createElement('div');
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.cssText = `
+          position: fixed;
+          font-size: ${Math.random() * 24 + 16}px;
+          left: ${Math.random() * 100}%;
+          top: -30px;
+          z-index: 50;
+          pointer-events: none;
+          animation: confettiFall ${Math.random() * 3 + 2}s ease-out forwards;
+          animation-delay: ${Math.random() * 0.5}s;
+        `;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+      }
+
+      setTimeout(() => {
+        alert('\uD83C\uDF89 \u00A1Feliz Cumplea\u00F1os Mi Dayanita hermosha preciosha y perfecta! Te amo muchito \u2764\uFE0F \uD83C\uDF89');
+      }, 600);
+    }
+
+    createParticles();
+    createStars();
+
+    // --- Reproducir "Feliz Cumpleaños" con Web Audio API ---
+    let audioCtx = null;
+    let isPlaying = false;
+    let timeoutIds = [];
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playNote(freq, duration, startTime, volume = 0.2) {
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(volume, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    }
+
+    function playHappyBirthday() {
+      const ctx = getAudioCtx();
+      if (ctx.state === 'suspended') ctx.resume();
+
+      const now = ctx.currentTime;
+      const t = (offset) => now + offset;
+
+      const notes = [
+        [262, 0.3, 0],    [262, 0.3, 0.35],
+        [294, 0.5, 0.7],  [262, 0.5, 1.2],
+        [349, 0.5, 1.7],  [330, 0.6, 2.2],
+        [262, 0.3, 2.9],  [262, 0.3, 3.25],
+        [294, 0.5, 3.6],  [262, 0.5, 4.1],
+        [392, 0.5, 4.6],  [349, 0.6, 5.1],
+        [262, 0.3, 5.8],  [262, 0.3, 6.15],
+        [523, 0.5, 6.5],  [440, 0.5, 7.0],
+        [349, 0.5, 7.5],  [330, 0.5, 8.0],
+        [294, 0.6, 8.5],  [466, 0.3, 9.2],
+        [466, 0.3, 9.55], [440, 0.5, 9.9],
+        [349, 0.5, 10.4], [392, 0.5, 10.9],
+        [349, 0.8, 11.4],
+      ];
+
+      notes.forEach(([freq, dur, offset]) => {
+        playNote(freq, dur, t(offset));
+      });
+
+      // Loop infinito: se repite cada 12.8 segundos
+      timeoutIds.push(setTimeout(playHappyBirthday, 12800));
+    }
+
+    // Iniciar automáticamente al primer clic/toque en la página
+    function startMusicOnInteraction() {
+      playHappyBirthday();
+      document.removeEventListener('click', startMusicOnInteraction);
+      document.removeEventListener('touchstart', startMusicOnInteraction);
+      document.removeEventListener('keydown', startMusicOnInteraction);
+    }
+    document.addEventListener('click', startMusicOnInteraction);
+    document.addEventListener('touchstart', startMusicOnInteraction);
+    document.addEventListener('keydown', startMusicOnInteraction);
+  </script>
+</body>
+</html>
